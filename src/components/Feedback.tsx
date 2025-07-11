@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Search, Star, MessageSquare, TrendingUp, Plus } from 'lucide-react';
 import { feedbackData, studentsData, trainersData } from '../data/sampleData';
@@ -65,8 +66,7 @@ export const Feedback = () => {
       student_id: parseInt(newFeedback.student_id),
       trainer_id: parseInt(newFeedback.trainer_id),
       rating: 5, // default rating
-      comments: newFeedback.feedback,
-      ...newFeedback
+      comments: newFeedback.feedback
     };
     setFeedback([...feedback, feedbackEntry]);
     setNewFeedback({
