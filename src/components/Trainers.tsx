@@ -1,12 +1,13 @@
-
 import React, { useEffect, useState } from 'react';
 import { Search, Plus, Edit, Trash2, Eye, Mail } from 'lucide-react';
 import { trainersData, batchesData } from '../data/sampleData';
+import { AddTrainerModal } from './AddTrainerModal';
 
 export const Trainers = () => {
   const [trainers, setTrainers] = useState(trainersData);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredTrainers, setFilteredTrainers] = useState(trainersData);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -31,6 +32,15 @@ export const Trainers = () => {
     return batchesData.filter(batch => batch.trainer_id === trainerId);
   };
 
+  const handleAddTrainer = (data: any) => {
+    const newTrainer = {
+      trainer_id: Date.now(),
+      ...data
+    };
+    setTrainers([...trainers, newTrainer]);
+    console.log('New trainer added:', newTrainer);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -39,7 +49,10 @@ export const Trainers = () => {
           <h2 className="text-2xl font-bold text-gray-900">Trainers Management</h2>
           <p className="text-gray-600">Manage trainer profiles and assignments</p>
         </div>
-        <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+        <button 
+          onClick={() => setIsAddModalOpen(true)}
+          className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+        >
           <Plus size={20} />
           <span>Add Trainer</span>
         </button>
@@ -140,6 +153,12 @@ export const Trainers = () => {
           </p>
         </div>
       </div>
+
+      <AddTrainerModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onSubmit={handleAddTrainer}
+      />
     </div>
   );
 };

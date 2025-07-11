@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { 
   LayoutDashboard, 
@@ -8,7 +7,9 @@ import {
   GraduationCap, 
   MessageSquare,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Briefcase,
+  Bot
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -30,7 +31,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'trainers', label: 'Trainers', icon: UserCheck },
     { id: 'batches', label: 'Batches', icon: GraduationCap },
     { id: 'courses', label: 'Courses', icon: BookOpen },
+    { id: 'interviews', label: 'Interviews', icon: Briefcase },
     { id: 'feedback', label: 'Feedback', icon: MessageSquare },
+    { id: 'chatbot', label: 'Chat Bot', icon: Bot },
   ];
 
   useEffect(() => {

@@ -1,12 +1,13 @@
-
 import React, { useEffect, useState } from 'react';
 import { Search, Plus, Edit, Trash2, Clock, Calendar, Users } from 'lucide-react';
 import { batchesData, trainersData } from '../data/sampleData';
+import { AddBatchModal } from './AddBatchModal';
 
 export const Batches = () => {
   const [batches, setBatches] = useState(batchesData);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredBatches, setFilteredBatches] = useState(batchesData);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -31,6 +32,16 @@ export const Batches = () => {
     return trainer ? trainer.full_name : 'Unknown';
   };
 
+  const handleAddBatch = (data: any) => {
+    const newBatch = {
+      batch_id: parseInt(data.batch_id),
+      trainer_id: parseInt(data.trainer_id),
+      ...data
+    };
+    setBatches([...batches, newBatch]);
+    console.log('New batch added:', newBatch);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -39,7 +50,10 @@ export const Batches = () => {
           <h2 className="text-2xl font-bold text-gray-900">Batch Management</h2>
           <p className="text-gray-600">Manage training batches and schedules</p>
         </div>
-        <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+        <button 
+          onClick={() => setIsAddModalOpen(true)}
+          className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+        >
           <Plus size={20} />
           <span>Create Batch</span>
         </button>
@@ -129,6 +143,12 @@ export const Batches = () => {
           })}
         </div>
       </div>
+
+      <AddBatchModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onSubmit={handleAddBatch}
+      />
     </div>
   );
 };

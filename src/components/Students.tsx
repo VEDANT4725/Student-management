@@ -1,12 +1,13 @@
-
 import React, { useEffect, useState } from 'react';
 import { Search, Plus, Edit, Trash2, Eye, DollarSign } from 'lucide-react';
 import { studentsData } from '../data/sampleData';
+import { AddStudentModal } from './AddStudentModal';
 
 export const Students = () => {
   const [students, setStudents] = useState(studentsData);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredStudents, setFilteredStudents] = useState(studentsData);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   useEffect(() => {
     // GSAP animation
@@ -35,6 +36,17 @@ export const Students = () => {
     return { status: 'Pending', color: 'text-red-600 bg-red-50' };
   };
 
+  const handleAddStudent = (data: any) => {
+    const newStudent = {
+      student_id: Date.now(),
+      ...data,
+      total_fee: parseFloat(data.total_fee),
+      fee_paid: parseFloat(data.fee_paid)
+    };
+    setStudents([...students, newStudent]);
+    console.log('New student added:', newStudent);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -43,7 +55,10 @@ export const Students = () => {
           <h2 className="text-2xl font-bold text-gray-900">Students Management</h2>
           <p className="text-gray-600">Manage student records and fee payments</p>
         </div>
-        <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+        <button 
+          onClick={() => setIsAddModalOpen(true)}
+          className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+        >
           <Plus size={20} />
           <span>Add Student</span>
         </button>
@@ -155,6 +170,12 @@ export const Students = () => {
           </p>
         </div>
       </div>
+
+      <AddStudentModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onSubmit={handleAddStudent}
+      />
     </div>
   );
 };

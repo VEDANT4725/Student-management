@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Sidebar } from '../components/Sidebar';
 import { TopBar } from '../components/TopBar';
 import { Dashboard } from '../components/Dashboard';
@@ -7,7 +7,9 @@ import { Students } from '../components/Students';
 import { Trainers } from '../components/Trainers';
 import { Batches } from '../components/Batches';
 import { Courses } from '../components/Courses';
+import { Interviews } from '../components/Interviews';
 import { Feedback } from '../components/Feedback';
+import { ChatBot } from '../components/ChatBot';
 import { ThreeBackground } from '../components/ThreeBackground';
 
 const Index = () => {
@@ -26,8 +28,12 @@ const Index = () => {
         return <Batches />;
       case 'courses':
         return <Courses />;
+      case 'interviews':
+        return <Interviews />;
       case 'feedback':
         return <Feedback />;
+      case 'chatbot':
+        return <ChatBot />;
       default:
         return <Dashboard />;
     }

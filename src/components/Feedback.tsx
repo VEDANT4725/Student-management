@@ -1,12 +1,20 @@
-
 import React, { useEffect, useState } from 'react';
-import { Search, Star, MessageSquare, TrendingUp } from 'lucide-react';
+import { Search, Star, MessageSquare, TrendingUp, Plus } from 'lucide-react';
 import { feedbackData, studentsData, trainersData } from '../data/sampleData';
 
 export const Feedback = () => {
   const [feedback, setFeedback] = useState(feedbackData);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredFeedback, setFilteredFeedback] = useState(feedbackData);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newFeedback, setNewFeedback] = useState({
+    student_id: '',
+    trainer_id: '',
+    date: '',
+    context: '',
+    feedback: '',
+    embedding: ''
+  });
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -50,6 +58,36 @@ export const Feedback = () => {
 
   const avgRating = feedback.reduce((sum, f) => sum + f.rating, 0) / feedback.length;
 
+  const handleAddFeedback = (e: React.FormEvent) => {
+    e.preventDefault();
+    const feedbackEntry = {
+      feedback_id: Date.now(),
+      student_id: parseInt(newFeedback.student_id),
+      trainer_id: parseInt(newFeedback.trainer_id),
+      rating: 5, // default rating
+      comments: newFeedback.feedback,
+      ...newFeedback
+    };
+    setFeedback([...feedback, feedbackEntry]);
+    setNewFeedback({
+      student_id: '',
+      trainer_id: '',
+      date: '',
+      context: '',
+      feedback: '',
+      embedding: ''
+    });
+    setShowAddForm(false);
+    console.log('New feedback added:', feedbackEntry);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setNewFeedback({
+      ...newFeedback,
+      [e.target.name]: e.target.value
+    });
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -59,7 +97,14 @@ export const Feedback = () => {
           <p className="text-gray-600">Monitor student feedback and ratings</p>
         </div>
         <div className="flex items-center space-x-3">
-          <div className="bg-white/95 backdrop-blur-lg rounded-xl px-4 py-2 border border-gray-200 shadow-sm">
+          <button
+            onClick={() => setShowAddForm(!showAddForm)}
+            className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+          >
+            <Plus size={20} />
+            <span>Add Feedback</span>
+          </button>
+          <div className="bg-white rounded-xl px-4 py-2 border border-gray-200 shadow-sm">
             <div className="flex items-center space-x-2">
               <Star className="text-yellow-500" size={20} />
               <span className="text-gray-900 font-semibold">{avgRating.toFixed(1)}</span>
@@ -68,6 +113,96 @@ export const Feedback = () => {
           </div>
         </div>
       </div>
+
+      {/* Add Feedback Form */}
+      {showAddForm && (
+        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+          <h3 className="text-lg font-semibold mb-4 text-gray-900">Add New Feedback</h3>
+          <form onSubmit={handleAddFeedback} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
+              <input
+                type="number"
+                name="student_id"
+                value={newFeedback.student_id}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Trainer ID</label>
+              <input
+                type="number"
+                name="trainer_id"
+                value={newFeedback.trainer_id}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
+              <input
+                type="date"
+                name="date"
+                value={newFeedback.date}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Context</label>
+              <input
+                type="text"
+                name="context"
+                value={newFeedback.context}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">Feedback</label>
+              <textarea
+                name="feedback"
+                value={newFeedback.feedback}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                rows={3}
+                required
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">Embedding</label>
+              <textarea
+                name="embedding"
+                value={newFeedback.embedding}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                rows={2}
+                placeholder="Optional embedding data"
+              />
+            </div>
+            <div className="md:col-span-2 flex space-x-3">
+              <button
+                type="button"
+                onClick={() => setShowAddForm(false)}
+                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Add Feedback
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Search */}
       <div className="bg-white/95 backdrop-blur-lg rounded-xl p-6 border border-gray-200 shadow-sm">
