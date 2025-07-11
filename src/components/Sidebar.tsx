@@ -46,20 +46,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [collapsed]);
 
   return (
-    <div className={`fixed left-0 top-0 h-full bg-gray-800/90 backdrop-blur-lg border-r border-gray-700 transition-all duration-300 z-20 ${
+    <div className={`fixed left-0 top-0 h-full bg-white/95 backdrop-blur-lg border-r border-gray-200 transition-all duration-300 z-20 shadow-lg ${
       collapsed ? 'w-16' : 'w-64'
     }`}>
-      <div className="flex items-center justify-between p-4 border-b border-gray-700">
+      <div className="flex items-center justify-between p-4 border-b border-gray-200">
         {!collapsed && (
-          <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+          <h1 className="text-xl font-bold text-blue-600">
             EduAdmin
           </h1>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="p-2 rounded-lg hover:bg-gray-700 transition-colors"
+          className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+          {collapsed ? <ChevronRight size={20} className="text-gray-600" /> : <ChevronLeft size={20} className="text-gray-600" />}
         </button>
       </div>
       
@@ -70,13 +70,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               onClick={() => setActiveSection(item.id)}
-              className={`sidebar-item w-full flex items-center px-4 py-3 text-left hover:bg-gray-700/50 transition-all duration-200 ${
-                activeSection === item.id ? 'bg-blue-600/20 border-r-2 border-blue-400' : ''
+              className={`sidebar-item w-full flex items-center px-4 py-3 text-left hover:bg-blue-50 transition-all duration-200 ${
+                activeSection === item.id ? 'bg-blue-50 border-r-2 border-blue-600' : ''
               }`}
             >
-              <Icon size={20} className={activeSection === item.id ? 'text-blue-400' : 'text-gray-400'} />
+              <Icon size={20} className={activeSection === item.id ? 'text-blue-600' : 'text-gray-600'} />
               {!collapsed && (
-                <span className={`ml-3 ${activeSection === item.id ? 'text-blue-400' : 'text-gray-300'}`}>
+                <span className={`ml-3 ${activeSection === item.id ? 'text-blue-600 font-medium' : 'text-gray-700'}`}>
                   {item.label}
                 </span>
               )}

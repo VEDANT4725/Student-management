@@ -33,8 +33,8 @@ export const Dashboard = () => {
             datasets: [{
               label: 'Revenue',
               data: [12000, 15000, 18000, 14000, 20000, 25000],
-              borderColor: 'rgb(59, 130, 246)',
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              borderColor: 'rgb(0, 119, 181)',
+              backgroundColor: 'rgba(0, 119, 181, 0.1)',
               tension: 0.4,
               fill: true
             }]
@@ -44,18 +44,18 @@ export const Dashboard = () => {
             plugins: {
               legend: {
                 labels: {
-                  color: 'white'
+                  color: '#374151'
                 }
               }
             },
             scales: {
               x: {
-                ticks: { color: 'white' },
-                grid: { color: 'rgba(255,255,255,0.1)' }
+                ticks: { color: '#374151' },
+                grid: { color: 'rgba(55,65,81,0.1)' }
               },
               y: {
-                ticks: { color: 'white' },
-                grid: { color: 'rgba(255,255,255,0.1)' }
+                ticks: { color: '#374151' },
+                grid: { color: 'rgba(55,65,81,0.1)' }
               }
             }
           }
@@ -69,11 +69,11 @@ export const Dashboard = () => {
             datasets: [{
               data: [30, 25, 20, 15, 10],
               backgroundColor: [
-                '#3B82F6',
-                '#8B5CF6',
-                '#10B981',
-                '#F59E0B',
-                '#EF4444'
+                '#0077B5',
+                '#0E76A8',
+                '#39A2DB',
+                '#7BB3F0',
+                '#A8CCF0'
               ]
             }]
           },
@@ -82,7 +82,7 @@ export const Dashboard = () => {
             plugins: {
               legend: {
                 labels: {
-                  color: 'white'
+                  color: '#374151'
                 }
               }
             }
@@ -160,20 +160,20 @@ export const Dashboard = () => {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="chart-container bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-          <h3 className="text-xl font-semibold mb-4 text-white">Revenue Trend</h3>
+        <div className="chart-container bg-white/95 backdrop-blur-lg rounded-xl p-6 border border-gray-200 shadow-sm">
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">Revenue Trend</h3>
           <canvas ref={chartRef}></canvas>
         </div>
         
-        <div className="chart-container bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-          <h3 className="text-xl font-semibold mb-4 text-white">Course Distribution</h3>
+        <div className="chart-container bg-white/95 backdrop-blur-lg rounded-xl p-6 border border-gray-200 shadow-sm">
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">Course Distribution</h3>
           <canvas ref={pieChartRef}></canvas>
         </div>
       </div>
 
       {/* Recent Activity */}
-      <div className="chart-container bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-        <h3 className="text-xl font-semibold mb-4 text-white">Recent Activity</h3>
+      <div className="chart-container bg-white/95 backdrop-blur-lg rounded-xl p-6 border border-gray-200 shadow-sm">
+        <h3 className="text-xl font-semibold mb-4 text-gray-900">Recent Activity</h3>
         <div className="space-y-4">
           {[
             { action: 'New student enrolled', name: 'Alice Johnson', time: '2 hours ago' },
@@ -181,10 +181,10 @@ export const Dashboard = () => {
             { action: 'Payment received', name: 'Charlie Brown', time: '6 hours ago' },
             { action: 'Course completed', name: 'Diana Prince', time: '1 day ago' }
           ].map((activity, index) => (
-            <div key={index} className="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
+            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <div>
-                <p className="text-white font-medium">{activity.action}</p>
-                <p className="text-gray-400 text-sm">{activity.name}</p>
+                <p className="text-gray-900 font-medium">{activity.action}</p>
+                <p className="text-gray-600 text-sm">{activity.name}</p>
               </div>
               <span className="text-gray-500 text-sm">{activity.time}</span>
             </div>
